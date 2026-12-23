@@ -1,0 +1,39 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "oracli"
+version = "0.1.0"
+description = "A SQL*Plus-style terminal for Oracle with a modern inline SQL editor and SQLite-backed error guidance."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Ruthvik Anne" }]
+dependencies = [
+    "oracledb>=2.4",
+    "prompt-toolkit>=3.0.52,<4",
+    "Pygments>=2.17",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3",
+    "pytest-cov>=5.0",
+]
+
+[project.scripts]
+oracli = "oracli.cli:main"
+
+[tool.hatch.build.targets.sdist]
+exclude = ["/tasks.md"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/oracli"]
+
+[tool.pytest.ini_options]
+addopts = "-ra"
+testpaths = ["tests"]
+markers = [
+    "integration: tests that need a live Oracle database (set ORACLI_TEST_DSN, ORACLI_TEST_USER, ORACLI_TEST_PASSWORD)",
+]

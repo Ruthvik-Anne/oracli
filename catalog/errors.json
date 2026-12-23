@@ -1,0 +1,926 @@
+[
+  {
+    "code": "ORA-00001",
+    "title": "Unique constraint violated",
+    "category": "constraints",
+    "cause": "An INSERT or UPDATE would create a duplicate value in a column or combination of columns protected by a primary key, unique constraint, or unique index.",
+    "actions": [
+      "Use the constraint name in the error to inspect ALL_CONSTRAINTS and ALL_CONS_COLUMNS and identify the affected columns.",
+      "Change the key value, or update the existing row instead of inserting a duplicate.",
+      "For batch loads, filter out keys that already exist or use MERGE to update matching rows."
+    ],
+    "keywords": "duplicate primary key unique index constraint insert update merge"
+  },
+  {
+    "code": "ORA-00020",
+    "title": "Maximum number of processes exceeded",
+    "category": "database availability",
+    "cause": "The database reached its configured PROCESSES limit, so it could not create another server process for a new connection.",
+    "actions": [
+      "Check current sessions and processes with v$resource_limit and v$session.",
+      "Close idle sessions or fix connection leaks in applications.",
+      "Ask the DBA to raise the PROCESSES initialization parameter and restart the database if more concurrency is genuinely needed."
+    ],
+    "keywords": "processes sessions connections limit resource"
+  },
+  {
+    "code": "ORA-00054",
+    "title": "Resource busy and acquire with NOWAIT specified",
+    "category": "concurrency",
+    "cause": "A statement tried to lock a table or row immediately, but another session already holds an incompatible lock.",
+    "actions": [
+      "Wait for the blocking transaction to commit or roll back.",
+      "Identify the blocking session through v$session and v$lock if you have privileges.",
+      "Retry with a lock timeout or without NOWAIT instead of failing immediately."
+    ],
+    "keywords": "lock busy nowait table resource blocked session"
+  },
+  {
+    "code": "ORA-00060",
+    "title": "Deadlock detected while waiting for resource",
+    "category": "concurrency",
+    "cause": "Two or more sessions each held a lock the others needed. Oracle detected the cycle and rolled back one statement or transaction.",
+    "actions": [
+      "Roll back or retry the failed transaction after the other session finishes.",
+      "Make transactions lock rows in a consistent order and keep them short.",
+      "Check the database alert log or trace file for the deadlock graph to find the conflicting objects."
+    ],
+    "keywords": "deadlock lock wait transaction rollback trace"
+  },
+  {
+    "code": "ORA-00900",
+    "title": "Invalid SQL statement",
+    "category": "SQL syntax",
+    "cause": "Oracle received text that is not a recognized SQL statement. The SQL*Plus command may have been mistaken for SQL, or the statement may start with an unsupported word.",
+    "actions": [
+      "Check that the statement starts with a valid SQL keyword such as SELECT, INSERT, UPDATE, DELETE, MERGE, CREATE, ALTER, DROP, GRANT, or REVOKE.",
+      "Remember that SQL*Plus commands such as SET, SPOOL, DESCRIBE, and PROMPT are not SQL and do not belong in a PL/SQL block.",
+      "Remove any stray prompt text or copied output before the statement."
+    ],
+    "keywords": "invalid sql syntax command unrecognized"
+  },
+  {
+    "code": "ORA-00901",
+    "title": "Invalid CREATE command",
+    "category": "SQL syntax",
+    "cause": "The word after CREATE is not an object type Oracle recognizes, or a required option is misspelled or out of order.",
+    "actions": [
+      "Check the object type: TABLE, VIEW, INDEX, SEQUENCE, SYNONYM, USER, PROCEDURE, FUNCTION, PACKAGE, TRIGGER, and so on.",
+      "For routines, remember the keywords OR REPLACE and, for packages, the separate PACKAGE BODY form.",
+      "Confirm the statement is supported by your Oracle Database version."
+    ],
+    "keywords": "create object type table view procedure syntax"
+  },
+  {
+    "code": "ORA-00902",
+    "title": "Invalid datatype",
+    "category": "SQL syntax",
+    "cause": "A column, variable, or parameter was declared with a datatype name Oracle does not recognize or with invalid datatype arguments.",
+    "actions": [
+      "Use a built-in Oracle datatype such as NUMBER, VARCHAR2, DATE, TIMESTAMP, CLOB, or BLOB.",
+      "Check the length, precision, and scale arguments for the chosen datatype.",
+      "For PL/SQL, make sure the datatype is visible at that point in the declaration."
+    ],
+    "keywords": "datatype column declaration varchar2 number"
+  },
+  {
+    "code": "ORA-00904",
+    "title": "Invalid identifier",
+    "category": "object resolution",
+    "cause": "A column, table alias, or other identifier could not be resolved where Oracle expected it. Common reasons include a misspelling, a missing alias, or referencing a column that is not in the selected tables.",
+    "actions": [
+      "Check the spelling and exact location Oracle reports in the query.",
+      "Verify the column exists in the referenced table using DESCRIBE or ALL_TAB_COLUMNS.",
+      "When a query uses table aliases, qualify the column with the alias that is actually defined in the FROM clause."
+    ],
+    "keywords": "column name invalid misspelled alias identifier"
+  },
+  {
+    "code": "ORA-00905",
+    "title": "Missing keyword",
+    "category": "SQL syntax",
+    "cause": "A required SQL keyword is absent before the position Oracle reports.",
+    "actions": [
+      "Read the statement around the reported position and look for a missing AS, FROM, INTO, VALUES, SET, ON, or similar keyword.",
+      "Break the statement into smaller parts and check the syntax of the clause that fails.",
+      "Compare the clause with the Oracle SQL reference for your database version."
+    ],
+    "keywords": "missing keyword syntax clause"
+  },
+  {
+    "code": "ORA-00906",
+    "title": "Missing left parenthesis",
+    "category": "SQL syntax",
+    "cause": "Oracle expected an opening parenthesis at the reported position.",
+    "actions": [
+      "Check function calls, column definitions, and subqueries for a missing '('.",
+      "Make sure a comma is not used where the grammar requires a parenthesized list.",
+      "Count opening and closing parentheses around the reported position."
+    ],
+    "keywords": "parenthesis syntax function call column list"
+  },
+  {
+    "code": "ORA-00907",
+    "title": "Missing right parenthesis",
+    "category": "SQL syntax",
+    "cause": "A parenthesized clause or expression was opened but not closed where Oracle expected it to end.",
+    "actions": [
+      "Add the missing ')' before the next clause such as WHERE, GROUP BY, ORDER BY, or the end of the statement.",
+      "Check nested function calls and subqueries one level at a time.",
+      "Look for extra commas or an incomplete column list in a CREATE TABLE statement."
+    ],
+    "keywords": "parenthesis syntax function subquery missing close"
+  },
+  {
+    "code": "ORA-00911",
+    "title": "Invalid character",
+    "category": "SQL syntax",
+    "cause": "Oracle encountered a character that cannot appear at that position in the statement. A frequent cause is leaving a trailing semicolon in SQL sent through a driver.",
+    "actions": [
+      "Remove the trailing semicolon when the SQL is sent by a program; semicolons are SQL*Plus terminators, not part of the SQL text.",
+      "Check for smart quotes, non-breaking spaces, or other characters copied from a word processor or web page.",
+      "Inspect the character reported in the error position."
+    ],
+    "keywords": "semicolon character syntax smart quotes trailing terminator"
+  },
+  {
+    "code": "ORA-00913",
+    "title": "Too many values",
+    "category": "SQL syntax",
+    "cause": "An INSERT statement or comparison supplies more values than the target column list or row expression can accept.",
+    "actions": [
+      "Count the expressions in VALUES and the columns in the INSERT column list.",
+      "For INSERT INTO table VALUES (...), provide a value for every table column or list the columns explicitly.",
+      "For subqueries, make sure the select list matches the number of target columns."
+    ],
+    "keywords": "insert values columns count too many"
+  },
+  {
+    "code": "ORA-00917",
+    "title": "Missing comma",
+    "category": "SQL syntax",
+    "cause": "Oracle expected a comma between two elements of a select list, column list, function argument list, or VALUES list.",
+    "actions": [
+      "Inspect the token just before the reported position and add the missing comma.",
+      "In a SELECT list, check whether a column alias was accidentally left out or a comma was omitted between two columns.",
+      "In CREATE TABLE, make sure each column definition is separated from the next by a comma."
+    ],
+    "keywords": "comma select list syntax columns values"
+  },
+  {
+    "code": "ORA-00918",
+    "title": "Column ambiguously defined",
+    "category": "object resolution",
+    "cause": "Two or more tables in the query expose a column with the same name and the unqualified reference could refer to either one.",
+    "actions": [
+      "Qualify the column with its table name or table alias, for example e.department_id.",
+      "Give each table in the FROM clause a short alias and use those aliases consistently.",
+      "Repeat the alias check in JOIN conditions, WHERE clauses, and ORDER BY expressions."
+    ],
+    "keywords": "column ambiguous alias join qualify"
+  },
+  {
+    "code": "ORA-00920",
+    "title": "Invalid relational operator",
+    "category": "SQL syntax",
+    "cause": "A WHERE or HAVING condition contains a token where Oracle expected a comparison operator.",
+    "actions": [
+      "Check for a missing or misspelled operator such as =, <>, !=, <, >, IN, LIKE, BETWEEN, or IS NULL.",
+      "Remove extra punctuation or a comma before the condition.",
+      "Make sure every OR and AND connects complete conditions."
+    ],
+    "keywords": "where condition operator syntax comparison"
+  },
+  {
+    "code": "ORA-00923",
+    "title": "FROM keyword not found where expected",
+    "category": "SQL syntax",
+    "cause": "A SELECT statement is missing the FROM clause or has an invalid expression before it.",
+    "actions": [
+      "Add FROM and the source table or subquery after the select list.",
+      "Check that the previous expression is complete and not missing a closing parenthesis or alias.",
+      "In Oracle, use FROM DUAL when selecting an expression that needs no table."
+    ],
+    "keywords": "select from dual clause syntax missing"
+  },
+  {
+    "code": "ORA-00932",
+    "title": "Inconsistent datatypes",
+    "category": "data conversion",
+    "cause": "An operation was given values whose Oracle datatypes cannot be combined or converted as written.",
+    "actions": [
+      "Check the datatypes of both operands with DESCRIBE or ALL_TAB_COLUMNS.",
+      "Use explicit conversion such as TO_DATE, TO_NUMBER, or TO_CHAR with the correct format.",
+      "For set operations, make sure corresponding columns in each query block have compatible datatypes."
+    ],
+    "keywords": "datatype inconsistent conversion number date clob"
+  },
+  {
+    "code": "ORA-00933",
+    "title": "SQL command not properly ended",
+    "category": "SQL syntax",
+    "cause": "Oracle found extra text after a complete clause or an invalid clause order. In Oracle SQL, trailing ORDER BY on a subquery or a stray keyword can cause this.",
+    "actions": [
+      "Check the end of the statement for extra words, punctuation, or a second statement.",
+      "Remove ORDER BY from a subquery unless it is inside a supported form or paired with FETCH FIRST.",
+      "Verify the order of clauses: SELECT, FROM, WHERE, GROUP BY, HAVING, ORDER BY, FETCH."
+    ],
+    "keywords": "command ended syntax order by clause extra text"
+  },
+  {
+    "code": "ORA-00934",
+    "title": "Group function is not allowed here",
+    "category": "SQL syntax",
+    "cause": "An aggregate function such as SUM or COUNT appears somewhere Oracle does not allow one, such as a WHERE clause.",
+    "actions": [
+      "Move the aggregate condition from WHERE to HAVING.",
+      "Aggregate first in a subquery and filter in the outer query when the check is not on a grouped value.",
+      "Remove aggregate functions from places where only row-level expressions are allowed."
+    ],
+    "keywords": "group function aggregate where having count sum"
+  },
+  {
+    "code": "ORA-00936",
+    "title": "Missing expression",
+    "category": "SQL syntax",
+    "cause": "Oracle expected an expression at the reported position but found a keyword, comma, closing parenthesis, or end of statement.",
+    "actions": [
+      "Check for a trailing comma in the select list or VALUES list.",
+      "Make sure every operator has an operand on both sides.",
+      "Inspect the clause just before the reported position for an unfinished item."
+    ],
+    "keywords": "missing expression syntax select values"
+  },
+  {
+    "code": "ORA-00937",
+    "title": "Not a single-group group function",
+    "category": "SQL syntax",
+    "cause": "A SELECT list mixes aggregate functions with unaggregated columns and no GROUP BY clause covers the unaggregated columns.",
+    "actions": [
+      "Add a GROUP BY clause listing every non-aggregated column in the select list.",
+      "Alternatively, wrap the query in a subquery or use an analytic function if you need row-level values alongside aggregates.",
+      "Check that expressions such as CASE over non-aggregated columns are also grouped."
+    ],
+    "keywords": "group by aggregate count sum select list"
+  },
+  {
+    "code": "ORA-00942",
+    "title": "Table or view does not exist",
+    "category": "object resolution",
+    "cause": "Oracle could not find the table or view name in your current schema, or you do not have privileges that let you see that object.",
+    "actions": [
+      "Check the spelling and qualify the name with its owner, for example HR.EMPLOYEES.",
+      "Look in ALL_TABLES, ALL_VIEWS, or ALL_OBJECTS for an object with that name in another schema.",
+      "If the object exists, ask for the missing SELECT, INSERT, UPDATE, or DELETE privilege rather than assuming it was dropped."
+    ],
+    "keywords": "table view missing does not exist object schema privileges"
+  },
+  {
+    "code": "ORA-00947",
+    "title": "Not enough values",
+    "category": "SQL syntax",
+    "cause": "An INSERT statement or row comparison provides fewer values than the target columns require.",
+    "actions": [
+      "List the target columns explicitly and make the number of expressions match.",
+      "If a table has columns you want to leave null or default, omit them from the INSERT column list.",
+      "For INSERT INTO table VALUES (...), provide one value per column."
+    ],
+    "keywords": "insert values columns count too few"
+  },
+  {
+    "code": "ORA-00979",
+    "title": "Not a GROUP BY expression",
+    "category": "SQL syntax",
+    "cause": "A SELECT, HAVING, or ORDER BY expression uses a column that is neither an aggregate nor listed in GROUP BY, or the GROUP BY expression does not match the selected expression exactly.",
+    "actions": [
+      "Add the missing column or expression to GROUP BY and keep the expression identical to the one in SELECT.",
+      "Use an aggregate such as MAX or SUM if you only need one grouped value.",
+      "Check that HAVING and ORDER BY also only use grouped or aggregated expressions."
+    ],
+    "keywords": "group by aggregate select expression having"
+  },
+  {
+    "code": "ORA-00984",
+    "title": "Column not allowed here",
+    "category": "SQL syntax",
+    "cause": "A column name was supplied in a position that accepts only a literal, expression, or bind value, such as a VALUES entry that is invalid or a DEFAULT clause misuse.",
+    "actions": [
+      "Use a literal, bind variable, or expression in VALUES; do not list a bare target column there.",
+      "Check for a misplaced comma or missing expression in the VALUES list.",
+      "In PL/SQL, make sure assignments use variables on the left and expressions on the right."
+    ],
+    "keywords": "column values literal insert syntax"
+  },
+  {
+    "code": "ORA-01008",
+    "title": "Not all variables bound",
+    "category": "SQL syntax",
+    "cause": "A SQL statement contains bind placeholders such as :id or :1, but the execute call did not supply a value for every placeholder.",
+    "actions": [
+      "Count the bind variables in the SQL and make sure the parameter list matches exactly.",
+      "When using named binds, check the dictionary keys against the placeholder names.",
+      "If a literal value was intended, replace the placeholder with a valid quoted or numeric literal."
+    ],
+    "keywords": "bind variable placeholder parameter missing"
+  },
+  {
+    "code": "ORA-01017",
+    "title": "Invalid username/password; logon denied",
+    "category": "privileges and authentication",
+    "cause": "The username or password supplied for the connection was not accepted, or the account cannot authenticate with the method used.",
+    "actions": [
+      "Check the username, password, and connect string for typos or case sensitivity issues in quoted passwords.",
+      "Confirm the account is not locked or expired and that the service name is the intended database.",
+      "Check the password for special characters that may have been interpreted by the shell or connection string parser."
+    ],
+    "keywords": "login password username authentication denied connect"
+  },
+  {
+    "code": "ORA-01031",
+    "title": "Insufficient privileges",
+    "category": "privileges and authentication",
+    "cause": "The current user attempted an operation for which it lacks a required system privilege, object privilege, or role.",
+    "actions": [
+      "Identify the exact privilege needed for the statement, such as CREATE TABLE or SELECT ON owner.table.",
+      "Ask the object owner or DBA to grant that privilege to your user or an enabled role.",
+      "Remember that stored procedures run with the owner's privileges and roles are not enabled inside definer's-rights units."
+    ],
+    "keywords": "privilege permission grant role insufficient"
+  },
+  {
+    "code": "ORA-01034",
+    "title": "ORACLE not available",
+    "category": "database availability",
+    "cause": "The client reached an Oracle instance, but the instance or database is not open or not available to service the request.",
+    "actions": [
+      "Check that the Oracle service and listener are running on the database host.",
+      "Confirm you are connecting to the intended instance and service name.",
+      "Ask the DBA to check the alert log if the instance is starting up or has crashed."
+    ],
+    "keywords": "database instance not available down startup listener"
+  },
+  {
+    "code": "ORA-01045",
+    "title": "User lacks CREATE SESSION privilege; logon denied",
+    "category": "privileges and authentication",
+    "cause": "The account authenticated successfully, but it does not have the CREATE SESSION privilege required to connect to the database.",
+    "actions": [
+      "Ask a DBA to run GRANT CREATE SESSION TO your_user.",
+      "If you connected through a role, remember that CREATE SESSION must be granted directly or through an enabled role as appropriate.",
+      "Confirm you are using the intended account rather than a schema-only account."
+    ],
+    "keywords": "create session privilege login denied account"
+  },
+  {
+    "code": "ORA-01400",
+    "title": "Cannot insert NULL into column",
+    "category": "constraints",
+    "cause": "An INSERT or UPDATE omitted a value for a NOT NULL column, or explicitly supplied NULL for it.",
+    "actions": [
+      "Supply a non-null value for the named column.",
+      "Check whether a BEFORE INSERT trigger was supposed to populate the column but failed to do so.",
+      "If you are updating only some columns, inspect the existing row and the column's NOT NULL constraint."
+    ],
+    "keywords": "null not null insert update column required"
+  },
+  {
+    "code": "ORA-01403",
+    "title": "No data found",
+    "category": "PL/SQL runtime",
+    "cause": "A SELECT INTO statement in PL/SQL matched no rows, or an explicit NO_DATA_FOUND exception was raised.",
+    "actions": [
+      "Check the WHERE clause and bind values in the SELECT INTO statement.",
+      "Handle NO_DATA_FOUND with an exception block when a missing row is expected.",
+      "Use a cursor or aggregate query such as MAX if you need to distinguish no rows from a null value."
+    ],
+    "keywords": "no data found select into plsql exception"
+  },
+  {
+    "code": "ORA-01422",
+    "title": "Exact fetch returns more than requested number of rows",
+    "category": "PL/SQL runtime",
+    "cause": "A SELECT INTO or explicit single-row fetch matched multiple rows, but the code asked for exactly one.",
+    "actions": [
+      "Make the WHERE clause unique, or add a condition that selects the row you actually need.",
+      "Use a cursor loop or FETCH FIRST 1 ROW ONLY when multiple rows are possible.",
+      "Handle TOO_MANY_ROWS explicitly if multiple matches are an expected error case."
+    ],
+    "keywords": "too many rows select into single row plsql"
+  },
+  {
+    "code": "ORA-01426",
+    "title": "Numeric overflow",
+    "category": "data conversion",
+    "cause": "An arithmetic operation produced a numeric value too large to be represented in the target Oracle NUMBER or binary floating-point format.",
+    "actions": [
+      "Check the magnitude of operands, especially multiplications, powers, and aggregate sums.",
+      "Increase the target precision and scale or use BINARY_DOUBLE if appropriate.",
+      "Guard calculations against extreme or missing values before assigning the result."
+    ],
+    "keywords": "numeric overflow number too large arithmetic"
+  },
+  {
+    "code": "ORA-01427",
+    "title": "Single-row subquery returns more than one row",
+    "category": "SQL syntax",
+    "cause": "A subquery used where one value is required returned multiple rows.",
+    "actions": [
+      "Use IN or EXISTS instead of = or a scalar subquery when multiple matches are valid.",
+      "Add a more selective WHERE condition or aggregate the subquery to one row.",
+      "Use FETCH FIRST 1 ROW ONLY only if any one matching row is genuinely acceptable."
+    ],
+    "keywords": "subquery single row multiple rows exists in"
+  },
+  {
+    "code": "ORA-01438",
+    "title": "Value larger than specified precision allowed for this column",
+    "category": "constraints",
+    "cause": "A numeric value exceeds the precision declared for the destination NUMBER column.",
+    "actions": [
+      "Check the number of digits before the decimal point against the column's precision and scale.",
+      "Widen the column definition or round the value deliberately before inserting it.",
+      "Check intermediate calculations that may produce a larger value than expected."
+    ],
+    "keywords": "number precision scale overflow column value too large"
+  },
+  {
+    "code": "ORA-01476",
+    "title": "Divisor is equal to zero",
+    "category": "data conversion",
+    "cause": "A division or modulo operation used zero as its divisor.",
+    "actions": [
+      "Guard the denominator with NULLIF, a CASE expression, or a check for zero.",
+      "Inspect aggregate and correlated subqueries where the denominator can legitimately be zero or null.",
+      "Decide explicitly whether a zero denominator should return null or raise an application error."
+    ],
+    "keywords": "divide zero divisor division nullif"
+  },
+  {
+    "code": "ORA-01555",
+    "title": "Snapshot too old: rollback segment number too small",
+    "category": "concurrency",
+    "cause": "A long-running query needed undo data from an earlier point in time, but that undo had already been overwritten.",
+    "actions": [
+      "Shorten long transactions and avoid committing inside a cursor loop that must stay consistent.",
+      "Increase UNDO_RETENTION and ensure the undo tablespace has enough space.",
+      "For long reports, consider a consistent read strategy that commits less often or uses a larger undo configuration."
+    ],
+    "keywords": "snapshot old undo rollback long query consistency"
+  },
+  {
+    "code": "ORA-01722",
+    "title": "Invalid number",
+    "category": "data conversion",
+    "cause": "Oracle tried to convert a string to a number, but the string does not contain a valid numeric value.",
+    "actions": [
+      "Check implicit conversions in comparisons and calculations and use explicit TO_NUMBER with the correct format model.",
+      "Temporarily compare the column as text to find values containing letters, spaces, or unexpected commas.",
+      "Remember that Oracle may convert every row before applying a filter, so guard conversion with CASE or a validating WHERE condition."
+    ],
+    "keywords": "invalid number conversion to_number string numeric"
+  },
+  {
+    "code": "ORA-01789",
+    "title": "Query block has incorrect number of result columns",
+    "category": "SQL syntax",
+    "cause": "A set operation such as UNION, INTERSECT, or MINUS combines query blocks that select different numbers of columns.",
+    "actions": [
+      "Compare the select lists of every query block and make their column counts equal.",
+      "Add placeholder columns such as NULL AS extra_column where appropriate, with a compatible datatype.",
+      "Check that INSERT INTO ... SELECT also matches the target column list."
+    ],
+    "keywords": "union query block columns count set operation"
+  },
+  {
+    "code": "ORA-01795",
+    "title": "Maximum number of expressions in a list is 1000",
+    "category": "SQL syntax",
+    "cause": "An IN list contains more than 1000 expressions, which exceeds Oracle's limit for a single expression list.",
+    "actions": [
+      "Split the list into multiple IN lists joined by OR, or load the values into a temporary table or collection.",
+      "Use a subquery or join against the source of the values instead of a huge literal IN list.",
+      "For PL/SQL, consider a collection with TABLE() or MEMBER OF where supported."
+    ],
+    "keywords": "in list 1000 expressions limit split"
+  },
+  {
+    "code": "ORA-01830",
+    "title": "Date format picture ends before converting entire input string",
+    "category": "data conversion",
+    "cause": "A TO_DATE call supplied an input string with more text than its format model describes.",
+    "actions": [
+      "Make the format model cover the entire input string, including time or timezone parts.",
+      "Check for trailing spaces, quotes, or extra characters in the input value.",
+      "Use TO_TIMESTAMP or TO_TIMESTAMP_TZ when the input includes fractional seconds or a timezone."
+    ],
+    "keywords": "date format to_date input string picture"
+  },
+  {
+    "code": "ORA-01843",
+    "title": "Not a valid month",
+    "category": "data conversion",
+    "cause": "Oracle expected a month name or number in the date input, but the value did not match the format model or the session's NLS date language.",
+    "actions": [
+      "Use an explicit TO_DATE format such as 'YYYY-MM-DD' instead of relying on NLS defaults.",
+      "Make sure the month format (MM, MON, MONTH) matches the actual input.",
+      "For month names, check NLS_DATE_LANGUAGE or pass the optional language argument to TO_DATE."
+    ],
+    "keywords": "date month to_date format nls conversion"
+  },
+  {
+    "code": "ORA-01847",
+    "title": "Day of month must be between 1 and last day of month",
+    "category": "data conversion",
+    "cause": "The day value in a date input is not a valid calendar day for the month and year supplied.",
+    "actions": [
+      "Check the day, month, and year order against the format model.",
+      "Verify leap years and month lengths, especially for February or values produced by string concatenation.",
+      "Use explicit TO_DATE with an unambiguous format such as 'YYYY-MM-DD'."
+    ],
+    "keywords": "date day month calendar to_date invalid"
+  },
+  {
+    "code": "ORA-01858",
+    "title": "A non-numeric character was found where a numeric was expected",
+    "category": "data conversion",
+    "cause": "A date or number format expected digits, but the input contained a letter or symbol at that position.",
+    "actions": [
+      "Compare the input string character by character with the format model.",
+      "Check for swapped day/month fields, stray punctuation, or non-breaking spaces.",
+      "Use explicit format masks for all date conversions."
+    ],
+    "keywords": "date numeric character format conversion to_date"
+  },
+  {
+    "code": "ORA-01861",
+    "title": "Literal does not match format string",
+    "category": "data conversion",
+    "cause": "The input text and the date or number format model have different lengths or incompatible elements.",
+    "actions": [
+      "Make the format model match the exact shape of the input, for example DD-MON-YYYY versus YYYY-MM-DD.",
+      "Include time elements if the input contains hours, minutes, or seconds.",
+      "Do not rely on the default NLS format for portable SQL; always specify the format explicitly."
+    ],
+    "keywords": "date literal format to_date mask nls"
+  },
+  {
+    "code": "ORA-02289",
+    "title": "Sequence does not exist",
+    "category": "object resolution",
+    "cause": "A reference to sequence.NEXTVAL, sequence.CURRVAL, or DROP SEQUENCE names a sequence Oracle cannot find in the current schema or accessible schemas.",
+    "actions": [
+      "Check the spelling and schema qualification of the sequence name.",
+      "Query ALL_SEQUENCES to see whether the sequence exists and whether you can access it.",
+      "Ask the owner to grant SELECT ON the sequence if it belongs to another schema."
+    ],
+    "keywords": "sequence nextval currval missing object"
+  },
+  {
+    "code": "ORA-02291",
+    "title": "Integrity constraint violated - parent key not found",
+    "category": "constraints",
+    "cause": "A child row references a parent key that does not exist in the referenced table, so the foreign key constraint failed.",
+    "actions": [
+      "Insert the parent row first, or use the parent key value that already exists.",
+      "Check that the foreign key columns are in the correct order and contain the expected datatype and values.",
+      "Look up the constraint in ALL_CONSTRAINTS and ALL_CONS_COLUMNS to identify both tables."
+    ],
+    "keywords": "foreign key parent child constraint insert reference"
+  },
+  {
+    "code": "ORA-02292",
+    "title": "Integrity constraint violated - child record found",
+    "category": "constraints",
+    "cause": "A DELETE or parent-key UPDATE would orphan rows that reference the parent through a foreign key constraint.",
+    "actions": [
+      "Delete or update the child rows first, in the order required by the data model.",
+      "If the constraint allows it, use ON DELETE CASCADE only when removing the children is truly intended.",
+      "Inspect the constraint definition to confirm which child table is blocking the change."
+    ],
+    "keywords": "foreign key child delete constraint parent"
+  },
+  {
+    "code": "ORA-06502",
+    "title": "PL/SQL: numeric or value error",
+    "category": "PL/SQL runtime",
+    "cause": "A PL/SQL value could not be converted or fit into its target variable. Common examples are assigning a long string to VARCHAR2(10) or converting 'abc' to NUMBER.",
+    "actions": [
+      "Use DBMS_UTILITY.FORMAT_ERROR_BACKTRACE or the stack details to find the failing assignment.",
+      "Check variable sizes and conversions at that point; use SUBSTR or explicit conversion with validation where needed.",
+      "For collections, verify the index and whether the collection is initialized."
+    ],
+    "keywords": "plsql numeric value error conversion too large varchar2"
+  },
+  {
+    "code": "ORA-06503",
+    "title": "PL/SQL: Function returned without value",
+    "category": "PL/SQL runtime",
+    "cause": "A PL/SQL function reached its END without executing a RETURN statement on every path.",
+    "actions": [
+      "Add RETURN statements for all branches, including exception handlers.",
+      "Avoid raising an exception after a RETURN path that leaves no return value for the caller.",
+      "Check for nested IF or CASE blocks that skip the final RETURN."
+    ],
+    "keywords": "plsql function return missing path"
+  },
+  {
+    "code": "ORA-06508",
+    "title": "PL/SQL: could not find program unit being called",
+    "category": "PL/SQL runtime",
+    "cause": "A PL/SQL unit tried to call a stored procedure, function, or package that is missing, invalid, or not visible in the caller's schema search path.",
+    "actions": [
+      "Recompile the referenced package or procedure and any invalid dependencies.",
+      "Check synonyms and grants, especially if the program has recently been recreated.",
+      "Query USER_OBJECTS or ALL_OBJECTS for INVALID status and review USER_ERRORS."
+    ],
+    "keywords": "plsql program unit invalid package recompile synonym"
+  },
+  {
+    "code": "ORA-06512",
+    "title": "At line (PL/SQL stack trace entry)",
+    "category": "PL/SQL runtime",
+    "cause": "This is usually a stack-trace line rather than the root cause. It shows the line where a PL/SQL unit was executing when a more specific exception was raised.",
+    "actions": [
+      "Look for the primary error above or below this line in the error stack.",
+      "Use DBMS_UTILITY.FORMAT_ERROR_BACKTRACE to see the exact call stack in supported versions.",
+      "Fix the underlying error first; the ORA-06512 line will then disappear."
+    ],
+    "keywords": "plsql stack trace line exception backtrace"
+  },
+  {
+    "code": "ORA-06531",
+    "title": "Reference to uninitialized collection",
+    "category": "PL/SQL runtime",
+    "cause": "PL/SQL code tried to use a nested table or varray before it was initialized with its type constructor.",
+    "actions": [
+      "Initialize the collection with its constructor, for example my_list := my_type();, before referencing it.",
+      "Call EXTEND before assigning to a new index of a varray or nested table.",
+      "Check whether a collection variable was declared but never assigned in the current block."
+    ],
+    "keywords": "plsql collection initialize nested table varray constructor"
+  },
+  {
+    "code": "ORA-06532",
+    "title": "Subscript outside of limit",
+    "category": "PL/SQL runtime",
+    "cause": "An index used for a varray or nested table is outside the bounds allowed for that collection.",
+    "actions": [
+      "Check the valid index range before accessing the element, especially for varrays with a fixed maximum size.",
+      "Use FIRST and LAST to iterate within the allocated bounds.",
+      "Call EXTEND before assigning beyond the current varray limit, or switch to an associative array when the size is unbounded."
+    ],
+    "keywords": "plsql collection subscript varray limit index"
+  },
+  {
+    "code": "ORA-06533",
+    "title": "Subscript beyond count",
+    "category": "PL/SQL runtime",
+    "cause": "PL/SQL code tried to read or assign a collection element whose index has not been created yet.",
+    "actions": [
+      "Use COUNT or LAST to check the collection before accessing an index.",
+      "Call EXTEND before assigning a new element to a nested table or varray.",
+      "When deleting elements, do not assume the highest index is still present."
+    ],
+    "keywords": "plsql collection subscript count extend nested table"
+  },
+  {
+    "code": "ORA-06550",
+    "title": "Line/column compilation error in PL/SQL",
+    "category": "PL/SQL compilation",
+    "cause": "PL/SQL compilation failed at the reported line and column. The specific compiler message, often a PLS-xxxxx error, follows this wrapper.",
+    "actions": [
+      "Read the PLS error immediately after the ORA-06550 line; that is the actionable compiler diagnostic.",
+      "Check the reported line and column for syntax, missing declarations, or invalid references.",
+      "After fixing the source, recompile the stored object and review USER_ERRORS if needed."
+    ],
+    "keywords": "plsql compile compilation error line column pls"
+  },
+  {
+    "code": "ORA-12154",
+    "title": "TNS: could not resolve the connect identifier specified",
+    "category": "connection",
+    "cause": "Oracle could not turn the connect identifier into a network address. The alias may be misspelled, missing from tnsnames.ora, or the wrong Oracle home/configuration directory may be in use.",
+    "actions": [
+      "Check the connect string for typos and use Easy Connect format such as host:port/service_name if you do not need an alias.",
+      "Verify the alias exists in the tnsnames.ora file that the application actually reads.",
+      "Check TNS_ADMIN, the directory configured by the driver, and any Oracle Home environment variables."
+    ],
+    "keywords": "tns connect identifier listener tnsnames connect string"
+  },
+  {
+    "code": "ORA-12170",
+    "title": "TNS: connect timeout occurred",
+    "category": "connection",
+    "cause": "The client established a TCP attempt but did not receive an Oracle Net response within the allowed timeout.",
+    "actions": [
+      "Confirm the host is reachable from the client and the port is open through any firewall.",
+      "Check whether the listener or database is overloaded or unresponsive.",
+      "Increase the connection timeout only after confirming the network path is correct."
+    ],
+    "keywords": "tns timeout connect network firewall listener"
+  },
+  {
+    "code": "ORA-12514",
+    "title": "TNS: listener does not currently know of service requested in connect descriptor",
+    "category": "connection",
+    "cause": "The listener was reachable, but it is not configured to route connections for the requested service name. The database may be down or registered with a different service name.",
+    "actions": [
+      "Verify the service name in the connect string against the database's SERVICE_NAMES and the listener registration.",
+      "Check lsnrctl status on the database host for the registered services.",
+      "Confirm the database instance is open and has registered with the listener, especially after a restart."
+    ],
+    "keywords": "tns listener service name database down connect"
+  },
+  {
+    "code": "ORA-12541",
+    "title": "TNS: no listener",
+    "category": "connection",
+    "cause": "Nothing is accepting Oracle Net connections at the host and port in the connect string, or the listener is not running on that address.",
+    "actions": [
+      "Check the host and port in the connect string and verify the listener is running with lsnrctl status.",
+      "Make sure the listener is listening on the network interface and port the client is using.",
+      "Check local firewall rules and, for a remote database, network routing to the host."
+    ],
+    "keywords": "tns no listener listener port connect network"
+  },
+  {
+    "code": "ORA-12545",
+    "title": "Connect failed because target host or object does not exist",
+    "category": "connection",
+    "cause": "The host name in the connect identifier could not be resolved or the specified IPC target does not exist on the client.",
+    "actions": [
+      "Check the host name or IP address for spelling and DNS resolution.",
+      "If the connect descriptor uses IPC, verify the key exists on the same machine.",
+      "Test name resolution from the same environment where the application runs."
+    ],
+    "keywords": "tns host target does not exist dns connect"
+  },
+  {
+    "code": "ORA-12560",
+    "title": "TNS: protocol adapter error",
+    "category": "connection",
+    "cause": "The Oracle Net protocol adapter could not complete the connection, often because of a client environment, Oracle Home, or listener configuration problem.",
+    "actions": [
+      "Check the full error stack for a more specific TNS or ORA error above this line.",
+      "Verify the Oracle client installation, ORACLE_HOME, and ORACLE_SID when using local connections.",
+      "Confirm the listener is running and the connect string is valid for the protocol being used."
+    ],
+    "keywords": "tns protocol adapter error client environment oracle home"
+  },
+  {
+    "code": "ORA-12899",
+    "title": "Value too large for column",
+    "category": "constraints",
+    "cause": "The value supplied for a column exceeds the column's declared byte or character length.",
+    "actions": [
+      "Check the column's declared width and whether it is measured in BYTES or CHAR.",
+      "Shorten or split the value, or widen the column if the data model allows it.",
+      "Remember that multibyte characters can consume more bytes than characters, so CHAR semantics may be preferable for text."
+    ],
+    "keywords": "value too large column length bytes char varchar2"
+  },
+  {
+    "code": "ORA-28000",
+    "title": "The account is locked",
+    "category": "privileges and authentication",
+    "cause": "The database account has been locked, either by a DBA or automatically after repeated failed login attempts.",
+    "actions": [
+      "Ask a DBA to unlock the account with ALTER USER user_name ACCOUNT UNLOCK.",
+      "Check the account status in DBA_USERS or USER_USERS if you have access.",
+      "Investigate repeated failed logins or an application using stale credentials before unlocking."
+    ],
+    "keywords": "account locked login user authentication"
+  },
+  {
+    "code": "ORA-28001",
+    "title": "The password has expired",
+    "category": "privileges and authentication",
+    "cause": "The user's password has expired and must be changed before the account can be used normally.",
+    "actions": [
+      "Change the password with ALTER USER user_name IDENTIFIED BY new_password.",
+      "If your profile has a grace period, change the password promptly before the account locks.",
+      "Update applications and connection strings with the new password securely."
+    ],
+    "keywords": "password expired account login user"
+  },
+  {
+    "code": "PLS-00103",
+    "title": "Encountered the symbol when expecting one of the following",
+    "category": "PL/SQL compilation",
+    "cause": "The PL/SQL parser found a token that does not fit the grammar at that position. Missing semicolons, misspelled keywords, and incomplete declarations are common causes.",
+    "actions": [
+      "Read the reported line and column and inspect the token just before it.",
+      "Check for a missing semicolon, END IF or END LOOP, closing parenthesis, or an unfinished declaration.",
+      "Compile the smallest block that reproduces the problem to isolate the syntax error."
+    ],
+    "keywords": "plsql compile syntax symbol encountered expecting"
+  },
+  {
+    "code": "PLS-00201",
+    "title": "Identifier must be declared",
+    "category": "PL/SQL compilation",
+    "cause": "A PL/SQL unit references a name that is not declared in scope. This often means a missing variable, misspelled procedure name, or a package without EXECUTE privilege.",
+    "actions": [
+      "Check the spelling and declare local variables or parameters before they are referenced.",
+      "Verify that referenced packages and procedures exist and are valid, and that you have EXECUTE privilege.",
+      "Remember that stored definer's-rights units do not inherit roles; grant needed privileges directly if required."
+    ],
+    "keywords": "plsql identifier declare missing variable procedure package"
+  },
+  {
+    "code": "PLS-00302",
+    "title": "Component must be declared",
+    "category": "PL/SQL compilation",
+    "cause": "A reference such as package_name.member names a member that does not exist in the package or object type, or is not visible.",
+    "actions": [
+      "Check the package specification or type definition for the exact member name and spelling.",
+      "Verify that the package is valid and that you are referencing the intended package.",
+      "Recompile dependencies if the specification changed recently."
+    ],
+    "keywords": "plsql component package member declare"
+  },
+  {
+    "code": "PLS-00306",
+    "title": "Wrong number or types of arguments in call",
+    "category": "PL/SQL compilation",
+    "cause": "A procedure or function call supplies a different number of arguments than declared, or arguments with incompatible datatypes.",
+    "actions": [
+      "Check the routine's specification for parameter order, defaults, and datatypes.",
+      "Use named notation when skipping optional parameters or when the order is easy to confuse.",
+      "For functions, remember that the return value is separate from the argument list."
+    ],
+    "keywords": "plsql arguments parameters call wrong number types"
+  },
+  {
+    "code": "PLS-00428",
+    "title": "INTO clause is expected in this SELECT statement",
+    "category": "PL/SQL compilation",
+    "cause": "A SELECT statement appears directly in PL/SQL without an INTO clause. PL/SQL needs somewhere to put the selected row.",
+    "actions": [
+      "Add INTO target_variables before the FROM clause for a single-row query.",
+      "Use a cursor declaration and OPEN/FETCH loop when the query can return multiple rows.",
+      "If you only need to return query results to the caller, use a cursor or DBMS_SQL instead of a bare SELECT."
+    ],
+    "keywords": "plsql select into clause cursor fetch"
+  },
+  {
+    "code": "PLS-00905",
+    "title": "Object is invalid",
+    "category": "PL/SQL compilation",
+    "cause": "A referenced stored object is in an invalid state because it failed compilation or one of its dependencies is invalid.",
+    "actions": [
+      "Compile the invalid object and review the first compiler error.",
+      "Use USER_ERRORS or ALL_ERRORS to inspect the compilation errors.",
+      "Recompile dependent objects after fixing the root object."
+    ],
+    "keywords": "plsql object invalid compile errors dependency"
+  },
+  {
+    "code": "PLS-00382",
+    "title": "Expression is of wrong type",
+    "category": "PL/SQL compilation",
+    "cause": "An expression is not assignment-compatible with the target variable, parameter, or return type.",
+    "actions": [
+      "Check the declared datatypes on both sides of the assignment or call.",
+      "Use an explicit conversion or a local variable of the correct type.",
+      "For collections and records, confirm both sides have the same type, not merely an identical-looking definition."
+    ],
+    "keywords": "plsql expression wrong type assignment conversion"
+  },
+  {
+    "code": "SP2-0734",
+    "title": "Unknown command beginning (SQL*Plus)",
+    "category": "SQL*Plus",
+    "cause": "SQL*Plus did not recognize the beginning of a command line. The line may be a misspelled SQL*Plus command, a shell command pasted into SQL*Plus, or SQL that started with an invalid word.",
+    "actions": [
+      "Check the command spelling and use HELP to list SQL*Plus commands.",
+      "Remember that SQL statements need a terminating semicolon and cannot contain SQL*Plus commands.",
+      "Check whether a substitution variable expanded to an unexpected value."
+    ],
+    "keywords": "sqlplus unknown command line semicolon syntax"
+  },
+  {
+    "code": "SP2-0640",
+    "title": "Not connected (SQL*Plus)",
+    "category": "SQL*Plus",
+    "cause": "A command that needs a database connection was run while SQL*Plus was not connected, or the connection was lost.",
+    "actions": [
+      "Connect with CONNECT or start the session with a username and connect string.",
+      "If the session was disconnected, check the network and database status before reconnecting.",
+      "Run SHOW USER to confirm the current connected user."
+    ],
+    "keywords": "sqlplus not connected connect login session"
+  },
+  {
+    "code": "SP2-0158",
+    "title": "Unknown SET option (SQL*Plus)",
+    "category": "SQL*Plus",
+    "cause": "A SET command used an option name that this SQL*Plus version does not recognize.",
+    "actions": [
+      "Check the option name spelling and review SHOW ALL for the supported names.",
+      "Look up the SET option in the SQL*Plus User's Guide for your database version.",
+      "Remove unsupported options when running a script against older client versions."
+    ],
+    "keywords": "sqlplus set option unknown show all"
+  }
+]
