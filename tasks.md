@@ -56,8 +56,9 @@ Rules for this file:
   (`grammar.py`) as ranker features, prior retrained. 358 tests. Listing 8,700 tables after
   `FROM ` takes about 160-200 ms (was 80 ms): optimise if it is felt. Corrector on generated
   typos: 85% fixed, 0.3% wrong. New small issue: `DBMS_OUTPUT` suggestion fixed.
-- [~] A19. Publish: GitHub only, public repository Ruthvik-Anne/oracli, MIT (Ruthvik Anne),
-  release v0.1.0. `.pypirc` not used.
+- [x] A19. Published 2026-12-23: https://github.com/Ruthvik-Anne/oracli (public, MIT),
+  release v0.1.0 with wheel and sdist. Installed from the release URL into a fresh venv and
+  checked: version, shipped ranker prior, error catalog. `.pypirc` not used. Not on PyPI.
 
 ## A. Requests from the user, and where each stands
 
